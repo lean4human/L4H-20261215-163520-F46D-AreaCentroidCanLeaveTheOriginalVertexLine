@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "b4a68c99b178d390e16bd7c74361bbc53a744a701b9adef586a3f4f3774c7b27",
-      "source": {
-        "revision": "2d957c2c708e57306a5ba2e3d10112c4c86c2297",
-        "path": "README.md",
-        "sha256": "a388d53556cf8fbac9ab293e4f1a8e26728b949de8886a6e9c5743f0aea75e8f",
-        "authors": [
-          "Joseph O’Rourke",
-          "Steve Gray"
-        ],
-        "locator": "Problem 60, Partial and Related Results, failure of the fixed line for the area centroid",
-        "prior_credit": "The Open Problems Project records this observation in Steve Gray’s problem. Joseph O’Rourke and Gray revised the entry in August 2005."
-      },
       "reading": {
         "en": {
           "statement": "There is a strictly convex counterclockwise quadrilateral $ABCD$ whose initial area centroid $M$ differs from $A$. As $A$ moves straight to $M$ and the other vertices stay fixed, the quadrilateral stays strictly convex. The final area centroid lies off the initial line $AM$.",
@@ -36,7 +23,44 @@
           "title": "面积重心可以偏离初始顶点与重心的连线",
           "value": "一个凸四边形就能说明，即使凸性保持不变，面积重心也可能离开初始直线。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The initial line must be defined. Strict convexity includes both endpoints and keeps both triangles of the diagonal split nondegenerate. The assertion is existential because symmetric examples can preserve the line.",
+        "correspondence": {
+          "conclusion": "The new centroid after one straight slide has nonzero orientation with the initial vertex and centroid, so it cannot lie on their line.",
+          "correspondence": "Direct example for this submission. Take A at the origin, B at (45,0), C at (30,45), and D at (0,45). The initial doubled areas are 2025 and 1350. The triangle centroids are (15,15) and (25,30), so M is (19,21). The four turns in cyclic order start at 2025, 1350, 1350 and 2025 and end at 855, 1350, 720 and 225. Each turn is affine in time and stays positive. The final doubled areas are 225 and 1350 and the first triangle centroid becomes (64/3,22). Thus the final area centroid is (514/21,202/7). Its determinant with M about the origin is 240/7, which is nonzero.",
+          "definitions": "Split along BD. The determinants for ABD and BCD are twice their areas. Multiplying each triangle’s vertex sum by its determinant and dividing their sum by three times the sum of determinants gives the area centroid.",
+          "hypotheses": "Four positive cyclic orientation determinants put the two other points strictly to the left of each oriented side. This is strict convexity in counterclockwise order.",
+          "reviewer": "site-review-MIrkjHPLmFlzRBuvGlCUiIxOh0QSV-oOY4y1OsO8e-Y",
+          "scope": "This is a witness to the failure in general of the preceding fixed-line assertion. It concerns the original straight slide. Pursuit of the instantaneous centroid, as in Guan’s area flow, can follow a curved trajectory and is a different reachability problem.",
+          "source_statement": "The final paragraph notes that changing to the area centroid loses the fixed-line guarantee. We exhibit this failure on a quadrilateral."
+        },
+        "dependencies": "A triangle has its average vertex position as its area centroid. The centroid of the union is the area-weighted average of the two triangle centroids. The quadrilateral formula uses twice each area, so the common factor cancels.",
+        "domains": "Four points in the real plane in counterclockwise order. The motion is a straight segment on the initial line, with time ranging over the closed unit interval.",
+        "evidence": {
+          "audit_sha256": "3e8b19d31666ffbb2625327288df28f74f7c00217756dd6ed3d4903166860ac4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5351cf689abffb0cf51aa0fe7529017ca643da617ed466684f622b25b15781e8"
+        },
+        "nonvacuity": "An explicit configuration and the endpoint computation are given below. The nonzero determinant excludes coincidence or collinearity.",
+        "preparer": "site-publication-2d957c2c708e57306a5ba2e3d10112c4c86c2297",
+        "reviewer": "site-review-MIrkjHPLmFlzRBuvGlCUiIxOh0QSV-oOY4y1OsO8e-Y",
+        "source_sha256": "a388d53556cf8fbac9ab293e4f1a8e26728b949de8886a6e9c5743f0aea75e8f",
+        "target_digest": "b4a68c99b178d390e16bd7c74361bbc53a744a701b9adef586a3f4f3774c7b27"
+      },
+      "source": {
+        "authors": [
+          "Joseph O’Rourke",
+          "Steve Gray"
+        ],
+        "locator": "Problem 60, Partial and Related Results, failure of the fixed line for the area centroid",
+        "path": "README.md",
+        "prior_credit": "The Open Problems Project records this observation in Steve Gray’s problem. Joseph O’Rourke and Gray revised the entry in August 2005.",
+        "revision": "2d957c2c708e57306a5ba2e3d10112c4c86c2297",
+        "sha256": "a388d53556cf8fbac9ab293e4f1a8e26728b949de8886a6e9c5743f0aea75e8f"
+      },
+      "state": "ready",
+      "target_digest": "b4a68c99b178d390e16bd7c74361bbc53a744a701b9adef586a3f4f3774c7b27"
     }
   }
 }

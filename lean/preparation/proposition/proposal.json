@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "area centroid",
+      "id": "centroid",
+      "lean_fragment": "areaCenter60 (A B C D : Point60) : Point60 :=\n  let u := orient60 A B D\n  let v := orient60 B C D\n  (3 * (u + v))⁻¹ • (u • (A + B + D) + v • (B + C + D))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$L$",
+      "id": "line",
+      "lean_fragment": "let M := areaCenter60 A B C D\n    A ≠ M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a vertex move",
+      "id": "move",
+      "lean_fragment": "(∀ t : ℝ, 0 ≤ t → t ≤ 1 → convex60 (A + t • (M - A)) B C D)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does\nnot remain on $L$",
+      "id": "failure",
+      "lean_fragment": "orient60 A M (areaCenter60 M B C D) ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2d957c2c708e57306a5ba2e3d10112c4c86c2297",
+  "reading": {
+    "en": {
+      "contribution": "One convex quadrilateral suffices to show that the fixed-line property can fail even without a change in convexity.",
+      "credit": "The Open Problems Project records this observation in Steve Gray’s problem. Joseph O’Rourke and Gray revised the entry in August 2005.",
+      "motivation": "What happens to the original line of motion if the centroid uses the area of the polygon instead of assigning one equal mass to each vertex?",
+      "statement": "There is a strictly convex counterclockwise quadrilateral $ABCD$ whose initial area centroid $M$ differs from $A$. As $A$ moves straight to $M$ and the other vertices stay fixed, the quadrilateral stays strictly convex. The final area centroid lies off the initial line $AM$.",
+      "title": "The area centroid can leave the original vertex line"
+    },
+    "zh": {
+      "contribution": "一个凸四边形就能说明，即使凸性保持不变，面积重心也可能离开初始直线。",
+      "credit": "The Open Problems Project 在 Steve Gray 提出的问题中记录了这一观察。Joseph O’Rourke 和 Gray 于 2005 年 8 月修订了该条目。",
+      "motivation": "若把质量均匀地分布在多边形内部，沿初始连线移动一个顶点时，面积重心还会留在这条直线上吗？",
+      "statement": "存在按逆时针顺序排列的严格凸四边形 $ABCD$，初始面积重心 $M$ 与 $A$ 不同。保持其余顶点固定，使 $A$ 沿直线移动到 $M$，四边形始终严格凸，且最终面积重心不在初始直线 $AM$ 上。",
+      "title": "面积重心可以偏离初始顶点与重心的连线"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-163520-F46D-AreaCentroidCanLeaveTheOriginalVertexLine",
+  "review_scope": {
+    "boundary_cases": "The initial line must be defined. Strict convexity includes both endpoints and keeps both triangles of the diagonal split nondegenerate. The assertion is existential because symmetric examples can preserve the line.",
+    "correspondence": {
+      "conclusion": "The new centroid after one straight slide has nonzero orientation with the initial vertex and centroid, so it cannot lie on their line.",
+      "correspondence": "Direct example for this submission. Take A at the origin, B at (45,0), C at (30,45), and D at (0,45). The initial doubled areas are 2025 and 1350. The triangle centroids are (15,15) and (25,30), so M is (19,21). The four turns in cyclic order start at 2025, 1350, 1350 and 2025 and end at 855, 1350, 720 and 225. Each turn is affine in time and stays positive. The final doubled areas are 225 and 1350 and the first triangle centroid becomes (64/3,22). Thus the final area centroid is (514/21,202/7). Its determinant with M about the origin is 240/7, which is nonzero.",
+      "definitions": "Split along BD. The determinants for ABD and BCD are twice their areas. Multiplying each triangle’s vertex sum by its determinant and dividing their sum by three times the sum of determinants gives the area centroid.",
+      "hypotheses": "Four positive cyclic orientation determinants put the two other points strictly to the left of each oriented side. This is strict convexity in counterclockwise order.",
+      "reviewer": "site-review-MIrkjHPLmFlzRBuvGlCUiIxOh0QSV-oOY4y1OsO8e-Y",
+      "scope": "This is a witness to the failure in general of the preceding fixed-line assertion. It concerns the original straight slide. Pursuit of the instantaneous centroid, as in Guan’s area flow, can follow a curved trajectory and is a different reachability problem.",
+      "source_statement": "The final paragraph notes that changing to the area centroid loses the fixed-line guarantee. We exhibit this failure on a quadrilateral."
+    },
+    "dependencies": "A triangle has its average vertex position as its area centroid. The centroid of the union is the area-weighted average of the two triangle centroids. The quadrilateral formula uses twice each area, so the common factor cancels.",
+    "domains": "Four points in the real plane in counterclockwise order. The motion is a straight segment on the initial line, with time ranging over the closed unit interval.",
+    "nonvacuity": "An explicit configuration and the endpoint computation are given below. The nonzero determinant excludes coincidence or collinearity.",
+    "preparer": "site-publication-2d957c2c708e57306a5ba2e3d10112c4c86c2297",
+    "reviewer": "site-review-MIrkjHPLmFlzRBuvGlCUiIxOh0QSV-oOY4y1OsO8e-Y",
+    "source_sha256": "a388d53556cf8fbac9ab293e4f1a8e26728b949de8886a6e9c5743f0aea75e8f",
+    "target_digest": "b4a68c99b178d390e16bd7c74361bbc53a744a701b9adef586a3f4f3774c7b27"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph O’Rourke",
+      "Steve Gray"
+    ],
+    "locator": "Problem 60, Partial and Related Results, failure of the fixed line for the area centroid",
+    "path": "README.md",
+    "prior_credit": "The Open Problems Project records this observation in Steve Gray’s problem. Joseph O’Rourke and Gray revised the entry in August 2005.",
+    "revision": "2d957c2c708e57306a5ba2e3d10112c4c86c2297",
+    "sha256": "a388d53556cf8fbac9ab293e4f1a8e26728b949de8886a6e9c5743f0aea75e8f"
+  },
+  "source_digest": "a388d53556cf8fbac9ab293e4f1a8e26728b949de8886a6e9c5743f0aea75e8f",
+  "sources": {
+    "README.md": {
+      "sha256": "a388d53556cf8fbac9ab293e4f1a8e26728b949de8886a6e9c5743f0aea75e8f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Algebra.Module.Prod\n\nabbrev Point60 := ℝ × ℝ\n\ndef orient60 (A B C : Point60) : ℝ :=\n  (B.1 - A.1) * (C.2 - A.2) - (B.2 - A.2) * (C.1 - A.1)\n\ndef convex60 (A B C D : Point60) : Prop :=\n  0 < orient60 A B C ∧ 0 < orient60 B C D ∧\n  0 < orient60 C D A ∧ 0 < orient60 D A B\n\nnoncomputable def areaCenter60 (A B C D : Point60) : Point60 :=\n  let u := orient60 A B D\n  let v := orient60 B C D\n  (3 * (u + v))⁻¹ • (u • (A + B + D) + v • (B + C + D))\n\ndef wishpool_target_prop : Prop :=\n  ∃ A B C D : Point60,\n    let M := areaCenter60 A B C D\n    A ≠ M ∧\n    (∀ t : ℝ, 0 ≤ t → t ≤ 1 → convex60 (A + t • (M - A)) B C D) ∧\n    orient60 A M (areaCenter60 M B C D) ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "b4a68c99b178d390e16bd7c74361bbc53a744a701b9adef586a3f4f3774c7b27"
+  },
+  "target_id": "proposition"
+}
