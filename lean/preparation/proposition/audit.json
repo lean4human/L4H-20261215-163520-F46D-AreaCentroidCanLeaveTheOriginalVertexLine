@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero area would make the formula meaningless.",
+      "clause": "centroid",
+      "conclusion": "This is the center of mass of a uniform plate.",
+      "definitions": "Two triangles are weighted by their signed areas.",
+      "dependencies": "Uses real division and scalar multiples.",
+      "hypotheses": "The sum of the weights is positive for convex input.",
+      "nonvacuity": "Convex position excludes this case in the target.",
+      "quantifiers": "Defined for every four points by one formula.",
+      "scope_and_credit": "The entry calls this the area centroid.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal points no line would be determined.",
+      "clause": "line",
+      "conclusion": "The same line is used at the end of the motion.",
+      "definitions": "The line joins the first vertex and this centroid.",
+      "dependencies": "Uses inequality of pairs of real numbers.",
+      "hypotheses": "The two points are required to be different.",
+      "nonvacuity": "Convex quadrilaterals always satisfy the condition.",
+      "quantifiers": "The initial centroid is fixed once for the example.",
+      "scope_and_credit": "The entry uses the line through the initial positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time one the vertex is at the old centroid.",
+      "clause": "move",
+      "conclusion": "The polygon is strictly convex at each moment.",
+      "definitions": "The first vertex runs straight to the initial centroid.",
+      "dependencies": "Uses four signs of cross products.",
+      "hypotheses": "The other three vertices do not move.",
+      "nonvacuity": "Small integer examples satisfy the condition.",
+      "quantifiers": "Stated for all times from zero to one.",
+      "scope_and_credit": "This is one vertex move in the sense of the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value zero would mean collinear points.",
+      "clause": "failure",
+      "conclusion": "The new area centroid is not on the initial line.",
+      "definitions": "A nonzero cross product means that a point is off a line.",
+      "dependencies": "Uses products of real coordinates only.",
+      "hypotheses": "It uses the initial vertex and the initial centroid.",
+      "nonvacuity": "An exact computation gives examples with nonzero value.",
+      "quantifiers": "Stated for the final position of the example.",
+      "scope_and_credit": "One example suffices to refute the general property.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5351cf689abffb0cf51aa0fe7529017ca643da617ed466684f622b25b15781e8",
+  "repository": "lean4human/L4H-20261215-163520-F46D-AreaCentroidCanLeaveTheOriginalVertexLine",
+  "reviewer_operation": "site-review-MIrkjHPLmFlzRBuvGlCUiIxOh0QSV-oOY4y1OsO8e-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry states that the area centroid does not remain on the initial line when a vertex moves along it. The target gives this as the existence of a convex quadrilateral, with the first vertex moving to the initial area centroid, whose final area centroid is off that line.",
+  "source_digest": "a388d53556cf8fbac9ab293e4f1a8e26728b949de8886a6e9c5743f0aea75e8f",
+  "target_id": "proposition"
+}
