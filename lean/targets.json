@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-163520-F46D-AreaCentroidCanLeaveTheOriginalVertexLine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "b4a68c99b178d390e16bd7c74361bbc53a744a701b9adef586a3f4f3774c7b27",
+      "source": {
+        "revision": "2d957c2c708e57306a5ba2e3d10112c4c86c2297",
+        "path": "README.md",
+        "sha256": "a388d53556cf8fbac9ab293e4f1a8e26728b949de8886a6e9c5743f0aea75e8f",
+        "authors": [
+          "Joseph O’Rourke",
+          "Steve Gray"
+        ],
+        "locator": "Problem 60, Partial and Related Results, failure of the fixed line for the area centroid",
+        "prior_credit": "The Open Problems Project records this observation in Steve Gray’s problem. Joseph O’Rourke and Gray revised the entry in August 2005."
+      },
+      "reading": {
+        "en": {
+          "statement": "There is a strictly convex counterclockwise quadrilateral $ABCD$ whose initial area centroid $M$ differs from $A$. As $A$ moves straight to $M$ and the other vertices stay fixed, the quadrilateral stays strictly convex. The final area centroid lies off the initial line $AM$.",
+          "title": "The area centroid can leave the original vertex line",
+          "value": "One convex quadrilateral suffices to show that the fixed-line property can fail even without a change in convexity."
+        },
+        "zh": {
+          "statement": "存在按逆时针顺序排列的严格凸四边形 $ABCD$，初始面积重心 $M$ 与 $A$ 不同。保持其余顶点固定，使 $A$ 沿直线移动到 $M$，四边形始终严格凸，且最终面积重心不在初始直线 $AM$ 上。",
+          "title": "面积重心可以偏离初始顶点与重心的连线",
+          "value": "一个凸四边形就能说明，即使凸性保持不变，面积重心也可能离开初始直线。"
+        }
+      }
+    }
+  }
 }
